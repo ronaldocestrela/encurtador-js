@@ -13,7 +13,7 @@ services:
       MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
       MONGODB_DB: ${MONGODB_DB:-encurtador}
     ports:
-      - "3000:3000"
+      - "4769:3000"
     depends_on:
       - mongo
 
