@@ -1,0 +1,30 @@
+services:
+  encurtador:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: encurtador:prod
+    container_name: encurtador
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
+      MONGODB_DB: ${MONGODB_DB:-encurtador}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: encurtador-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_DB:-encurtador}
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
